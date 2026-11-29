@@ -141,6 +141,10 @@
   .footer-cta p { max-width: 720px; margin: 0 auto; }
   .copy { color: #6b6b6b; font-size: 12px; margin-top: 10px; }
 
+  /* Botão de upsell */
+  .upsell-btn { max-width: 520px; margin: 18px auto 0; padding: 0 18px; }
+  .upsell-btn:empty, .upsell-btn #wiapy_upsell:empty { margin: 0; }
+
   /* Quebras de texto equilibradas (evita palavra sozinha na linha) */
   h1, .sub, .alert-bar, .footer-cta p { text-wrap: balance; }
   .nowrap { white-space: nowrap; }
@@ -213,6 +217,27 @@
           allowfullscreen></iframe>
       </div>
     </div>
+
+    <!-- Botão de upsell (Wiapy) -->
+    <script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
+    <div class="upsell-btn">
+      <div id="wiapy_upsell"></div>
+    </div>
+    <script>
+    initWiapyUpsell({
+        linkUrl: "https://pay.wiapy.com/checkout/6b0be0762dd5c3d21742eca0",
+        linkText: "SIM, EU ACEITO ESSA OFERTA",
+        styles: {
+            backgroundColor: "#00d769",
+            hoverBackgroundColor: "#00b85a",
+            fontSize: "17px",
+            borderRadius: "10px"
+        },
+        refusalLinkUrl: "https://wiapy.com/login",
+        refusalLinkText: "Recusar está oferta",
+        refusalLinkColor: "#a3a3a3"
+    });
+    </script>
 
     <div class="secure">
       <div>
