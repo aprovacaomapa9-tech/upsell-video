@@ -283,18 +283,25 @@
 
   /* Mostra o botão só depois que o vídeo começar a tocar */
   (function () {
+    var SHOW_AFTER_SECONDS = 30; /* segundos de vídeo antes do botão aparecer */
     var btn = document.getElementById('upsellBtn');
     var shown = false;
+    var timer = null;
     function showButton() {
       if (shown) return;
       shown = true;
+      clearInterval(timer);
       btn.classList.add('show');
     }
     window.onYouTubeIframeAPIReady = function () {
-      new YT.Player('video', {
+      var player = new YT.Player('video', {
         events: {
           onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING) showButton();
+            if (e.data === YT.PlayerState.PLAYING && !timer && !shown) {
+              timer = setInterval(function () {
+                if (player.getCurrentTime() >= SHOW_AFTER_SECONDS) showButton();
+              }, 500);
+            }
           }
         }
       });
