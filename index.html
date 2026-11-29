@@ -143,7 +143,9 @@
 
   /* Botão de upsell */
   .upsell-btn { max-width: 520px; margin: 18px auto 0; padding: 0 18px; }
-  .upsell-btn:empty, .upsell-btn #wiapy_upsell:empty { margin: 0; }
+  /* Botão fica escondido (mas ocupando o espaço) até o vídeo começar */
+  .upsell-btn { visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+  .upsell-btn.show { visibility: visible; opacity: 1; transform: none; }
 
   /* Quebras de texto equilibradas (evita palavra sozinha na linha) */
   h1, .sub, .alert-bar, .footer-cta p { text-wrap: balance; }
@@ -211,7 +213,8 @@
     <div class="video-card">
       <div class="video-wrap">
         <iframe
-          src="https://www.youtube-nocookie.com/embed/ZSmVLbFAK6c?start=126&autoplay=0&rel=0&modestbranding=1"
+          id="video"
+          src="https://www.youtube-nocookie.com/embed/ZSmVLbFAK6c?autoplay=0&rel=0&modestbranding=1&enablejsapi=1&playsinline=1"
           title="Vídeo de acesso ao seu material"
           allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen></iframe>
@@ -220,7 +223,7 @@
 
     <!-- Botão de upsell (Wiapy) -->
     <script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
-    <div class="upsell-btn">
+    <div class="upsell-btn" id="upsellBtn">
       <div id="wiapy_upsell"></div>
     </div>
     <script>
@@ -276,6 +279,31 @@
     fit();
     window.addEventListener('load', fit);
     window.addEventListener('resize', fit);
+  })();
+
+  /* Mostra o botão só depois que o vídeo começar a tocar */
+  (function () {
+    var btn = document.getElementById('upsellBtn');
+    var shown = false;
+    function showButton() {
+      if (shown) return;
+      shown = true;
+      btn.classList.add('show');
+    }
+    window.onYouTubeIframeAPIReady = function () {
+      new YT.Player('video', {
+        events: {
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) showButton();
+          }
+        }
+      });
+    };
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    /* Se a API do YouTube não carregar, mostra o botão para não travar a venda */
+    tag.onerror = showButton;
+    document.head.appendChild(tag);
   })();
 </script>
 </body>
